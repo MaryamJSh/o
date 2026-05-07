@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زواج فاطمة وعمر</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background: #efe8df;
+            font-family: 'Tahoma', sans-serif;
+        }
+
+        .card {
+            max-width: 350px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .invite-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .content {
+            padding: 15px 18px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #a06d3c;
+            font-size: 18px; /* خط ناعم وصغير */
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 13px;
+            margin: 0 0 15px 0;
+        }
+
+        /* تنسيق الأزرار لتكون متناسقة */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px; /* مسافة ثابتة ومتناسقة */
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            background: #a06d3c;
+            color: white !important;
+            text-decoration: none;
+            padding: 10px 0; /* طول موحد لجميع الأزرار */
+            border-radius: 25px;
+            font-size: 12px;
+            display: block;
+            width: 75%; /* عرض موحد لجميع الأزرار ليظهر التناسق */
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        /* تنسيق قسم الواتساب */
+        #rsvp-section {
+            display: none;
+            margin-top: 10px;
+            width: 85%;
+            background: #fdfaf7;
+            padding: 12px;
+            border-radius: 15px;
+            border: 1px solid #f0e6cc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 12px;
+            box-sizing: border-box;
+            font-family: 'Tahoma', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <img src="https://i.postimg.cc/ncjq5pZG/invite.jpg" class="invite-image">
+
+    <div class="content">
+        <h1>دعوة زواج</h1>
+        <p>يسعدنا حضوركم وتشريفكم لنا في ليلة العمر.</p>
+
+        <div class="buttons">
+            <button class="btn" onclick="toggleRSVP()">تأكيد الحضور</button>
+
+            <div id="rsvp-section">
+                <input type="text" id="guestName" placeholder="الاسم الكريم" required>
+                <select id="attendance">
+                    <option value="نعم، بكل سرور">نعم، بكل سرور</option>
+                    <option value="نعتذر عن الحضور">نعتذر عن الحضور</option>
+                </select>
+                <input type="number" id="plusOnes" placeholder="عدد المرافقين">
+                <button class="btn" style="width: 100%; margin-top: 5px; background: #25d366;" onclick="sendToWhatsApp()">إرسال عبر واتساب</button>
+            </div>
+
+            <a href="https://share.google/ae1GveKPCm8Chw8oJ" target="_blank" class="btn" style="background:#8a5e33;">موقع القاعة</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleRSVP() {
+        var x = document.getElementById("rsvp-section");
+        if (x.style.display === "none" || x.style.display === "") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function sendToWhatsApp() {
+        var name = document.getElementById("guestName").value;
+        var status = document.getElementById("attendance").value;
+        var count = document.getElementById("plusOnes").value || "0";
+        var phone = "966556489297"; // رقم الجوال الخاص بك بصيغة دولية
+
+        if (name === "") {
+            alert("لطفاً أدخلي الاسم");
+            return;
+        }
+
+        var message = "مرحباً، أنا " + name + "%0a" + 
+                      "بخصوص دعوة الزواج: " + status + "%0a" + 
+                      "عدد المرافقين: " + count;
+
+        window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+    }
+</script>
+
+</body>
+</html>
